@@ -16,9 +16,22 @@ standalone use.
 
 This repository provides standalone **SARVIA-ViT-B** and **SARVIA-ViT-L** visual
 encoders, three pretraining recipes, and fine-tuning code for six SAR benchmarks.
-The released encoders use **600 adaptation steps**; the paper reports **1.92 RTX
-PRO 6000 GPU-hours** for ViT-L. Downstream models use the visual encoder, spatial
-adapter and task head, without the language model or multimodal merger.
+
+![Figure 1 compares dedicated SAR pretraining with adapting an existing multimodal visual encoder.](docs/figures/figure-1-adaptation.png)
+
+**Figure 1. What does it cost to specialize an encoder for SAR?** SARVIA starts
+with the visual representations learned by an open MLLM. Adapting Qwen3.5-2B
+to produce SARVIA-ViT-L took 600 steps and 1.92 RTX PRO 6000 GPU-hours.
+Downstream models use the exported visual encoder, spatial adapter and task head.
+
+![Figure 2 compares four ViT-L backbones on three SAR detection and three segmentation benchmarks.](docs/figures/figure-2-benchmarks.png)
+
+**Figure 2. How well does that encoder transfer?** Each axis is a downstream
+benchmark, and the value in parentheses is SARVIA-ViT-L's score. It leads the
+four backbones shown on all six benchmarks, including 73.40 rotated AP50 on
+RSAR object detection and 48.79 mIoU on WHU-OPT-SAR segmentation. The
+[benchmark table](#benchmark-results) gives the metric for each axis and the
+corresponding ViT-B scores.
 
 | Encoder | MLLM initialization | Width | Blocks | Parameters | Spatial patch size |
 |---|---|---:|---:|---:|---:|
