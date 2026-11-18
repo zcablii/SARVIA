@@ -1,0 +1,654 @@
+{
+  "model": {
+    "type": "CascadeRCNN",
+    "backbone": {
+      "drop_path_rate": 0.1,
+      "with_cp": true,
+      "attention_backend": "auto",
+      "interaction_indexes": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          16,
+          23
+        ]
+      ],
+      "conv_inplane": 64,
+      "n_points": 4,
+      "cffn_ratio": 0.25,
+      "deform_ratio": 0.25,
+      "normalize_vit_feature": true,
+      "type": "SARVIAAdapter",
+      "size": "large",
+      "pretrained": "${weights}",
+      "spatial_prior_fp32": true
+    },
+    "neck": {
+      "type": "SimpleFPN",
+      "in_channels": [
+        1024,
+        1024,
+        1024,
+        1024
+      ],
+      "out_channels": 256,
+      "norm_cfg": {
+        "type": "LN",
+        "requires_grad": true
+      },
+      "use_residual": false,
+      "num_outs": 5
+    },
+    "rpn_head": {
+      "type": "RPNHead",
+      "in_channels": 256,
+      "feat_channels": 256,
+      "anchor_generator": {
+        "type": "AnchorGenerator",
+        "scales": [
+          8
+        ],
+        "ratios": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "strides": [
+          4,
+          8,
+          16,
+          32,
+          64
+        ]
+      },
+      "bbox_coder": {
+        "type": "DeltaXYWHBBoxCoder",
+        "target_means": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "target_stds": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "loss_cls": {
+        "type": "CrossEntropyLoss",
+        "use_sigmoid": true,
+        "loss_weight": 1.0
+      },
+      "loss_bbox": {
+        "type": "SmoothL1Loss",
+        "beta": 0.1111111111111111,
+        "loss_weight": 1.0
+      }
+    },
+    "roi_head": {
+      "type": "CascadeRoIHead",
+      "num_stages": 3,
+      "stage_loss_weights": [
+        1,
+        0.5,
+        0.25
+      ],
+      "bbox_roi_extractor": {
+        "type": "SingleRoIExtractor",
+        "roi_layer": {
+          "type": "RoIAlign",
+          "output_size": 7,
+          "sampling_ratio": 0
+        },
+        "out_channels": 256,
+        "featmap_strides": [
+          4,
+          8,
+          16,
+          32
+        ]
+      },
+      "bbox_head": [
+        {
+          "type": "Shared2FCBBoxHead",
+          "in_channels": 256,
+          "fc_out_channels": 1024,
+          "roi_feat_size": 7,
+          "num_classes": 6,
+          "bbox_coder": {
+            "type": "DeltaXYWHBBoxCoder",
+            "target_means": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_stds": [
+              0.1,
+              0.1,
+              0.2,
+              0.2
+            ]
+          },
+          "reg_class_agnostic": true,
+          "loss_cls": {
+            "type": "CrossEntropyLoss",
+            "use_sigmoid": false,
+            "loss_weight": 1.0
+          },
+          "loss_bbox": {
+            "type": "SmoothL1Loss",
+            "beta": 1.0,
+            "loss_weight": 1.0
+          }
+        },
+        {
+          "type": "Shared2FCBBoxHead",
+          "in_channels": 256,
+          "fc_out_channels": 1024,
+          "roi_feat_size": 7,
+          "num_classes": 6,
+          "bbox_coder": {
+            "type": "DeltaXYWHBBoxCoder",
+            "target_means": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_stds": [
+              0.05,
+              0.05,
+              0.1,
+              0.1
+            ]
+          },
+          "reg_class_agnostic": true,
+          "loss_cls": {
+            "type": "CrossEntropyLoss",
+            "use_sigmoid": false,
+            "loss_weight": 1.0
+          },
+          "loss_bbox": {
+            "type": "SmoothL1Loss",
+            "beta": 1.0,
+            "loss_weight": 1.0
+          }
+        },
+        {
+          "type": "Shared2FCBBoxHead",
+          "in_channels": 256,
+          "fc_out_channels": 1024,
+          "roi_feat_size": 7,
+          "num_classes": 6,
+          "bbox_coder": {
+            "type": "DeltaXYWHBBoxCoder",
+            "target_means": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "target_stds": [
+              0.033,
+              0.033,
+              0.067,
+              0.067
+            ]
+          },
+          "reg_class_agnostic": true,
+          "loss_cls": {
+            "type": "CrossEntropyLoss",
+            "use_sigmoid": false,
+            "loss_weight": 1.0
+          },
+          "loss_bbox": {
+            "type": "SmoothL1Loss",
+            "beta": 1.0,
+            "loss_weight": 1.0
+          }
+        }
+      ]
+    },
+    "train_cfg": {
+      "rpn": {
+        "assigner": {
+          "type": "MaxIoUAssigner",
+          "pos_iou_thr": 0.7,
+          "neg_iou_thr": 0.3,
+          "min_pos_iou": 0.3,
+          "match_low_quality": true,
+          "ignore_iof_thr": -1
+        },
+        "sampler": {
+          "type": "RandomSampler",
+          "num": 256,
+          "pos_fraction": 0.5,
+          "neg_pos_ub": -1,
+          "add_gt_as_proposals": false
+        },
+        "allowed_border": 0,
+        "pos_weight": -1,
+        "debug": false
+      },
+      "rpn_proposal": {
+        "nms_pre": 2000,
+        "max_per_img": 2000,
+        "nms": {
+          "type": "nms",
+          "iou_threshold": 0.7
+        },
+        "min_bbox_size": 0
+      },
+      "rcnn": [
+        {
+          "assigner": {
+            "type": "MaxIoUAssigner",
+            "pos_iou_thr": 0.5,
+            "neg_iou_thr": 0.5,
+            "min_pos_iou": 0.5,
+            "match_low_quality": false,
+            "ignore_iof_thr": -1
+          },
+          "sampler": {
+            "type": "RandomSampler",
+            "num": 512,
+            "pos_fraction": 0.25,
+            "neg_pos_ub": -1,
+            "add_gt_as_proposals": true
+          },
+          "pos_weight": -1,
+          "debug": false
+        },
+        {
+          "assigner": {
+            "type": "MaxIoUAssigner",
+            "pos_iou_thr": 0.6,
+            "neg_iou_thr": 0.6,
+            "min_pos_iou": 0.6,
+            "match_low_quality": false,
+            "ignore_iof_thr": -1
+          },
+          "sampler": {
+            "type": "RandomSampler",
+            "num": 512,
+            "pos_fraction": 0.25,
+            "neg_pos_ub": -1,
+            "add_gt_as_proposals": true
+          },
+          "pos_weight": -1,
+          "debug": false
+        },
+        {
+          "assigner": {
+            "type": "MaxIoUAssigner",
+            "pos_iou_thr": 0.7,
+            "neg_iou_thr": 0.7,
+            "min_pos_iou": 0.7,
+            "match_low_quality": false,
+            "ignore_iof_thr": -1
+          },
+          "sampler": {
+            "type": "RandomSampler",
+            "num": 512,
+            "pos_fraction": 0.25,
+            "neg_pos_ub": -1,
+            "add_gt_as_proposals": true
+          },
+          "pos_weight": -1,
+          "debug": false
+        }
+      ]
+    },
+    "test_cfg": {
+      "rpn": {
+        "nms_pre": 1000,
+        "max_per_img": 1000,
+        "nms": {
+          "type": "nms",
+          "iou_threshold": 0.7
+        },
+        "min_bbox_size": 0
+      },
+      "rcnn": {
+        "score_thr": 0.05,
+        "nms": {
+          "type": "nms",
+          "iou_threshold": 0.5
+        },
+        "max_per_img": 100
+      }
+    }
+  },
+  "data": {
+    "samples_per_gpu": 1,
+    "workers_per_gpu": 4,
+    "train": {
+      "type": "CocoDataset",
+      "ann_file": "${data}/train.json",
+      "img_prefix": "",
+      "classes": [
+        "ship",
+        "aircraft",
+        "car",
+        "tank",
+        "bridge",
+        "harbor"
+      ],
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile"
+        },
+        {
+          "type": "LoadAnnotations",
+          "with_bbox": true
+        },
+        {
+          "type": "Resize",
+          "img_scale": [
+            1024,
+            1024
+          ],
+          "keep_ratio": false
+        },
+        {
+          "type": "RandomFlip",
+          "flip_ratio": 0.5
+        },
+        {
+          "type": "Normalize",
+          "mean": [
+            127.5,
+            127.5,
+            127.5
+          ],
+          "std": [
+            127.5,
+            127.5,
+            127.5
+          ],
+          "to_rgb": true
+        },
+        {
+          "type": "Pad",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "type": "DefaultFormatBundle"
+        },
+        {
+          "type": "Collect",
+          "keys": [
+            "img",
+            "gt_bboxes",
+            "gt_labels"
+          ]
+        }
+      ],
+      "test_mode": false,
+      "filter_empty_gt": true
+    },
+    "val": {
+      "type": "CocoDataset",
+      "ann_file": "${data}/test.json",
+      "img_prefix": "",
+      "classes": [
+        "ship",
+        "aircraft",
+        "car",
+        "tank",
+        "bridge",
+        "harbor"
+      ],
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile"
+        },
+        {
+          "type": "MultiScaleFlipAug",
+          "img_scale": [
+            1024,
+            1024
+          ],
+          "flip": false,
+          "transforms": [
+            {
+              "type": "Resize",
+              "keep_ratio": false
+            },
+            {
+              "type": "RandomFlip"
+            },
+            {
+              "type": "Normalize",
+              "mean": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "std": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "to_rgb": true
+            },
+            {
+              "type": "Pad",
+              "size": [
+                1024,
+                1024
+              ]
+            },
+            {
+              "type": "ImageToTensor",
+              "keys": [
+                "img"
+              ]
+            },
+            {
+              "type": "Collect",
+              "keys": [
+                "img"
+              ]
+            }
+          ]
+        }
+      ],
+      "test_mode": true,
+      "filter_empty_gt": true
+    },
+    "test": {
+      "type": "CocoDataset",
+      "ann_file": "${data}/test.json",
+      "img_prefix": "",
+      "classes": [
+        "ship",
+        "aircraft",
+        "car",
+        "tank",
+        "bridge",
+        "harbor"
+      ],
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile"
+        },
+        {
+          "type": "MultiScaleFlipAug",
+          "img_scale": [
+            1024,
+            1024
+          ],
+          "flip": false,
+          "transforms": [
+            {
+              "type": "Resize",
+              "keep_ratio": false
+            },
+            {
+              "type": "RandomFlip"
+            },
+            {
+              "type": "Normalize",
+              "mean": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "std": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "to_rgb": true
+            },
+            {
+              "type": "Pad",
+              "size": [
+                1024,
+                1024
+              ]
+            },
+            {
+              "type": "ImageToTensor",
+              "keys": [
+                "img"
+              ]
+            },
+            {
+              "type": "Collect",
+              "keys": [
+                "img"
+              ]
+            }
+          ]
+        }
+      ],
+      "test_mode": true,
+      "filter_empty_gt": true
+    }
+  },
+  "optimizer": {
+    "type": "AdamW",
+    "lr": 1e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.05,
+    "constructor": "TransferOptimizerConstructor",
+    "paramwise_cfg": {
+      "num_layers": 24,
+      "layer_decay_rate": 0.95,
+      "new_module_lr_mult": 3.0
+    }
+  },
+  "optimizer_config": {
+    "grad_clip": {
+      "max_norm": 35,
+      "norm_type": 2
+    }
+  },
+  "lr_config": {
+    "policy": "step",
+    "warmup": "linear",
+    "warmup_iters": 500,
+    "warmup_ratio": 0.3333333333333333,
+    "step": [
+      8,
+      11
+    ]
+  },
+  "runner": {
+    "type": "EpochBasedRunner",
+    "max_epochs": 12
+  },
+  "checkpoint_config": {
+    "interval": 1,
+    "max_keep_ckpts": 1,
+    "save_last": true
+  },
+  "log_config": {
+    "interval": 50,
+    "hooks": [
+      {
+        "type": "TextLoggerHook"
+      }
+    ]
+  },
+  "dist_params": {
+    "backend": "nccl"
+  },
+  "log_level": "INFO",
+  "workflow": [
+    [
+      "train",
+      1
+    ]
+  ],
+  "opencv_num_threads": 0,
+  "mp_start_method": "spawn",
+  "fp16": {
+    "loss_scale": {
+      "init_scale": 512
+    }
+  },
+  "device": "cuda",
+  "seed": 42,
+  "find_unused_parameters": false,
+  "cudnn_benchmark": false,
+  "evaluation": {
+    "interval": 1,
+    "metric": "bbox",
+    "classwise": true,
+    "save_best": null,
+    "start": null,
+    "by_epoch": true
+  },
+  "eval_protocol": "test_monitor",
+  "monitor_split": "test",
+  "final_evaluation": [
+    "reuse_validation"
+  ],
+  "final_checkpoint_selection": "last",
+  "img_norm_cfg": {
+    "mean": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "std": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "to_rgb": true
+  },
+  "task": "sardet",
+  "global_batch": 8,
+  "load_from": null,
+  "resume_from": null,
+  "auto_resume": false,
+  "custom_hooks": [
+    {
+      "type": "OptimizerAuditHook",
+      "priority": "HIGH"
+    }
+  ]
+}

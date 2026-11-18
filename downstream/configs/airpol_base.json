@@ -1,0 +1,428 @@
+{
+  "model": {
+    "type": "EncoderDecoder",
+    "backbone": {
+      "drop_path_rate": 0.1,
+      "with_cp": true,
+      "attention_backend": "auto",
+      "interaction_indexes": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "conv_inplane": 64,
+      "n_points": 4,
+      "cffn_ratio": 0.25,
+      "deform_ratio": 0.25,
+      "normalize_vit_feature": true,
+      "type": "SARVIAAdapter",
+      "size": "base",
+      "pretrained": "${weights}",
+      "spatial_prior_fp32": true
+    },
+    "decode_head": {
+      "type": "UPerHead",
+      "in_channels": [
+        768,
+        768,
+        768,
+        768
+      ],
+      "in_index": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "channels": 512,
+      "pool_scales": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "norm_cfg": {
+        "type": "GN",
+        "num_groups": 32,
+        "requires_grad": true
+      },
+      "dropout_ratio": 0.1,
+      "num_classes": 6,
+      "ignore_index": 255,
+      "align_corners": false,
+      "loss_decode": {
+        "type": "CrossEntropyLoss",
+        "use_sigmoid": false,
+        "loss_weight": 1.0,
+        "avg_non_ignore": true
+      }
+    },
+    "auxiliary_head": {
+      "type": "FCNHead",
+      "in_channels": 768,
+      "in_index": 2,
+      "channels": 256,
+      "num_convs": 1,
+      "concat_input": false,
+      "norm_cfg": {
+        "type": "GN",
+        "num_groups": 32,
+        "requires_grad": true
+      },
+      "dropout_ratio": 0.1,
+      "num_classes": 6,
+      "align_corners": false,
+      "loss_decode": {
+        "type": "CrossEntropyLoss",
+        "use_sigmoid": false,
+        "loss_weight": 0.4,
+        "avg_non_ignore": true
+      }
+    },
+    "train_cfg": {},
+    "test_cfg": {
+      "mode": "slide",
+      "crop_size": [
+        512,
+        512
+      ],
+      "stride": [
+        512,
+        512
+      ]
+    }
+  },
+  "data": {
+    "samples_per_gpu": 1,
+    "workers_per_gpu": 2,
+    "train": {
+      "type": "SARSegDataset",
+      "task": "airpol",
+      "manifest": "${data}/train.json",
+      "classes": [
+        "housing",
+        "industrial",
+        "natural",
+        "land_use",
+        "water",
+        "other"
+      ],
+      "pipeline": [
+        {
+          "type": "LoadSARImage",
+          "task": "airpol"
+        },
+        {
+          "type": "LoadSARAnnotations",
+          "task": "airpol"
+        },
+        {
+          "type": "Resize",
+          "img_scale": [
+            512,
+            512
+          ],
+          "ratio_range": [
+            0.5,
+            2.0
+          ]
+        },
+        {
+          "type": "RandomCrop",
+          "crop_size": [
+            512,
+            512
+          ],
+          "cat_max_ratio": 0.95
+        },
+        {
+          "type": "RandomFlip",
+          "prob": 0.5
+        },
+        {
+          "type": "Normalize",
+          "mean": [
+            127.5,
+            127.5,
+            127.5
+          ],
+          "std": [
+            127.5,
+            127.5,
+            127.5
+          ],
+          "to_rgb": false
+        },
+        {
+          "type": "Pad",
+          "size": [
+            512,
+            512
+          ],
+          "pad_val": 0,
+          "seg_pad_val": 255
+        },
+        {
+          "type": "DefaultFormatBundle"
+        },
+        {
+          "type": "Collect",
+          "keys": [
+            "img",
+            "gt_semantic_seg"
+          ]
+        }
+      ],
+      "test_mode": false
+    },
+    "val": {
+      "type": "SARSegDataset",
+      "task": "airpol",
+      "manifest": "${data}/val.json",
+      "classes": [
+        "housing",
+        "industrial",
+        "natural",
+        "land_use",
+        "water",
+        "other"
+      ],
+      "pipeline": [
+        {
+          "type": "LoadSARImage",
+          "task": "airpol"
+        },
+        {
+          "type": "MultiScaleFlipAug",
+          "img_scale": [
+            512,
+            512
+          ],
+          "flip": false,
+          "transforms": [
+            {
+              "type": "Resize",
+              "keep_ratio": true
+            },
+            {
+              "type": "RandomFlip"
+            },
+            {
+              "type": "Normalize",
+              "mean": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "std": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "to_rgb": false
+            },
+            {
+              "type": "ImageToTensor",
+              "keys": [
+                "img"
+              ]
+            },
+            {
+              "type": "Collect",
+              "keys": [
+                "img"
+              ]
+            }
+          ]
+        }
+      ],
+      "test_mode": true
+    },
+    "test": {
+      "type": "SARSegDataset",
+      "task": "airpol",
+      "manifest": "${data}/val.json",
+      "classes": [
+        "housing",
+        "industrial",
+        "natural",
+        "land_use",
+        "water",
+        "other"
+      ],
+      "pipeline": [
+        {
+          "type": "LoadSARImage",
+          "task": "airpol"
+        },
+        {
+          "type": "MultiScaleFlipAug",
+          "img_scale": [
+            512,
+            512
+          ],
+          "flip": false,
+          "transforms": [
+            {
+              "type": "Resize",
+              "keep_ratio": true
+            },
+            {
+              "type": "RandomFlip"
+            },
+            {
+              "type": "Normalize",
+              "mean": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "std": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "to_rgb": false
+            },
+            {
+              "type": "ImageToTensor",
+              "keys": [
+                "img"
+              ]
+            },
+            {
+              "type": "Collect",
+              "keys": [
+                "img"
+              ]
+            }
+          ]
+        }
+      ],
+      "test_mode": true
+    }
+  },
+  "optimizer": {
+    "type": "AdamW",
+    "lr": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.05,
+    "constructor": "SegmentationOptimizerConstructor",
+    "paramwise_cfg": {
+      "num_layers": 12,
+      "layer_decay_rate": 0.95,
+      "core_lr_mult": 0.1,
+      "adapter_lr_mult": 1.0
+    }
+  },
+  "optimizer_config": {
+    "grad_clip": {
+      "max_norm": 1.0,
+      "norm_type": 2
+    }
+  },
+  "lr_config": {
+    "policy": "poly",
+    "power": 1.0,
+    "min_lr": 0.0,
+    "by_epoch": false,
+    "warmup": "linear",
+    "warmup_iters": 1500,
+    "warmup_ratio": 0.001
+  },
+  "runner": {
+    "type": "IterBasedRunner",
+    "max_iters": 40000
+  },
+  "checkpoint_config": {
+    "by_epoch": false,
+    "interval": 2000,
+    "max_keep_ckpts": 2,
+    "save_last": true
+  },
+  "log_config": {
+    "interval": 50,
+    "hooks": [
+      {
+        "type": "TextLoggerHook"
+      }
+    ]
+  },
+  "dist_params": {
+    "backend": "nccl"
+  },
+  "log_level": "INFO",
+  "workflow": [
+    [
+      "train",
+      1
+    ]
+  ],
+  "opencv_num_threads": 0,
+  "mp_start_method": "spawn",
+  "fp16": {
+    "loss_scale": {
+      "init_scale": 512,
+      "growth_interval": 2000
+    }
+  },
+  "device": "cuda",
+  "seed": 42,
+  "find_unused_parameters": false,
+  "cudnn_benchmark": false,
+  "evaluation": {
+    "interval": 2000,
+    "metric": "mIoU",
+    "pre_eval": true,
+    "save_best": null,
+    "rule": "greater",
+    "start": null,
+    "by_epoch": false
+  },
+  "eval_protocol": "test_monitor",
+  "monitor_split": "official_val",
+  "final_evaluation": [
+    "reuse_validation"
+  ],
+  "final_checkpoint_selection": "last",
+  "img_norm_cfg": {
+    "mean": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "std": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "to_rgb": false
+  },
+  "task": "airpol",
+  "global_batch": 16,
+  "load_from": null,
+  "resume_from": null,
+  "auto_resume": false,
+  "custom_hooks": [
+    {
+      "type": "OptimizerAuditHook",
+      "priority": "HIGH"
+    }
+  ]
+}

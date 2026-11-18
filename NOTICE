@@ -1,0 +1,27 @@
+SARVIA incorporates or adapts software from the following projects:
+
+- Qwen and Hugging Face Transformers: native visual transformer mathematics,
+  Apache License 2.0. Copyright The Qwen Team and HuggingFace Inc.
+  https://github.com/huggingface/transformers
+- ViT-Adapter: spatial prior and interaction modules, Apache License 2.0.
+  Copyright Shanghai AI Lab.
+  https://github.com/czczup/ViT-Adapter
+- Deformable DETR: multi-scale deformable-attention operations, Apache License
+  2.0. Copyright SenseTime.
+  https://github.com/fundamentalvision/Deformable-DETR
+- OpenMMLab: benchmark framework integrations and feature pyramid components,
+  Apache License 2.0. Copyright OpenMMLab.
+  https://github.com/open-mmlab/mmcv
+  https://github.com/open-mmlab/mmsegmentation
+  https://github.com/open-mmlab/mmdetection
+  https://github.com/open-mmlab/mmrotate
+- BEiT/UniLM and associated layer-decay optimizer implementations: retain their
+  original copyright notices in downstream/layer_decay.py. See licenses/BEiT-LICENSE.
+  https://github.com/microsoft/unilm/tree/master/beit
+
+Pretraining uses the separately installed ms-swift package, Apache License 2.0.
+https://github.com/modelscope/ms-swift
+
+Dataset licenses and image attributions are described in docs/data.md and in
+the corresponding data bundles. Apache-2.0 applies to this project's code; it
+does not override any dataset or pretrained base model license.

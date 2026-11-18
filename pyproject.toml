@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sarvia"
+version = "1.0.0"
+description = "Self-supervised SAR visual adaptation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["torch>=1.13", "safetensors>=0.4", "numpy<2", "Pillow>=10", "PyYAML>=6", "einops>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["sarvia*", "adaptation*", "downstream*"]
+exclude = ["tests*", "huggingface*", "data_review*"]
+
+[tool.setuptools.package-data]
+adaptation = ["*.yaml", "*.json", "configs/*.yaml"]
+downstream = ["configs/*.json"]

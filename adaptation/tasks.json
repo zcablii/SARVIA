@@ -1,0 +1,2346 @@
+{
+  "candidate_pool_size": 16,
+  "data": {
+    "budget_bytes": 2100000000000,
+    "native_window_sampling": {
+      "datasets": [
+        "sarlo"
+      ],
+      "enabled": true,
+      "sizes": [
+        256,
+        512,
+        1024
+      ]
+    }
+  },
+  "max_attempts": 32,
+  "min_train_anchors": 8,
+  "probe_attempts": 2,
+  "probes_per_group": 64,
+  "seed": 3407,
+  "sources": {
+    "sarlo": {
+      "tasks": [
+        {
+          "baseline": 0.25,
+          "builder": "reference_patch_order",
+          "difficulty": "native",
+          "family": "image_correspondence",
+          "name": "reference_patch_order",
+          "options": {},
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "reference_patch_order_9",
+          "difficulty": "native",
+          "family": "image_correspondence",
+          "name": "reference_patch_order_9",
+          "options": {},
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "crop_match",
+          "difficulty": "native",
+          "family": "image_correspondence",
+          "name": "crop_match",
+          "options": {},
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "flipped_patch_recognition",
+          "difficulty": "native",
+          "family": "image_correspondence",
+          "name": "flipped_patch_recognition",
+          "options": {},
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "cropped_patch_inpainting",
+          "difficulty": "native",
+          "family": "image_correspondence",
+          "name": "cropped_patch_inpainting",
+          "options": {},
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "builder": "polygon_crop_grounding",
+          "difficulty": "native",
+          "family": "image_correspondence",
+          "name": "polygon_crop_grounding",
+          "options": {},
+          "score_metric": "bbox_iou",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_local_heterogeneity",
+          "difficulty": "native",
+          "family": "sar_spatial",
+          "name": "sar_local_heterogeneity",
+          "options": {
+            "minimum_gap": 0.05
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_scattering_concentration",
+          "difficulty": "native",
+          "family": "sar_spatial",
+          "name": "sar_scattering_concentration",
+          "options": {
+            "minimum_gap": 0.05,
+            "top_fraction": 0.01
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_persistent_edges",
+          "difficulty": "native",
+          "family": "sar_spatial",
+          "name": "sar_persistent_edges",
+          "options": {
+            "minimum_gap": 0.05,
+            "scales": [
+              3,
+              9
+            ]
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_texture_direction",
+          "difficulty": "native",
+          "family": "sar_spatial",
+          "name": "sar_texture_direction",
+          "options": {
+            "min_coherence": 0.25,
+            "smooth_window": 25
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_bright_cluster",
+          "difficulty": "native",
+          "family": "sar_spatial",
+          "name": "sar_bright_cluster",
+          "options": {
+            "background_window": 21,
+            "bright_ratio": 2.0,
+            "min_area": 8,
+            "smooth_window": 3
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_low_return_shape",
+          "difficulty": "native",
+          "family": "sar_spatial",
+          "name": "sar_low_return_shape",
+          "options": {
+            "low_ratio": 0.5,
+            "min_area": 8,
+            "smooth_window": 3
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_quadrant_mean",
+          "difficulty": "native",
+          "family": "sar_spatial",
+          "name": "sar_quadrant_mean",
+          "options": {},
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_region_extent",
+          "difficulty": "native",
+          "family": "sar_spatial",
+          "name": "sar_region_extent",
+          "options": {
+            "axis": "col"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_polarization_ratio",
+          "difficulty": "native",
+          "family": "sar_multiview",
+          "name": "sar_polarization_ratio",
+          "options": {},
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_cross_polarization_match",
+          "difficulty": "native",
+          "family": "sar_multiview",
+          "name": "sar_cross_polarization_match",
+          "options": {},
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_polarization_texture",
+          "difficulty": "native",
+          "family": "sar_multiview",
+          "name": "sar_polarization_texture",
+          "options": {},
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_pair_change",
+          "difficulty": "native",
+          "family": "sar_multiview",
+          "name": "sar_pair_change",
+          "options": {
+            "change_threshold_db": 3.0
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_temporal_stability",
+          "difficulty": "native",
+          "family": "sar_multiview",
+          "name": "sar_temporal_stability",
+          "options": {},
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_reference_change",
+          "difficulty": "native",
+          "family": "sar_multiview",
+          "name": "sar_reference_change",
+          "options": {
+            "change_threshold_db": 3.0,
+            "reference_tolerance_db": 1.5
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_low_return_persistence",
+          "difficulty": "native",
+          "family": "sar_multiview",
+          "name": "sar_low_return_persistence",
+          "options": {
+            "low_quantile": 0.25
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_texture_change",
+          "difficulty": "native",
+          "family": "sar_multiview",
+          "name": "sar_texture_change",
+          "options": {
+            "texture_change_fraction": 0.25
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "baseline_mode": "train_majority",
+          "builder": "sar_polarization_change",
+          "difficulty": "native",
+          "family": "sar_multiview",
+          "name": "sar_polarization_change",
+          "options": {
+            "change_threshold_db": 3.0,
+            "reference_tolerance_db": 1.5
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_patch_order",
+          "difficulty": "0",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_reference_sar_ref_sar",
+          "options": {
+            "grid": 2,
+            "modality": "sar",
+            "mode": "reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_patch_order",
+          "difficulty": "1",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_reference_sar_ref_optical",
+          "options": {
+            "grid": 2,
+            "modality": "sar",
+            "mode": "reference",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_patch_order",
+          "difficulty": "1",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_reference_optical_ref_sar",
+          "options": {
+            "grid": 2,
+            "modality": "optical",
+            "mode": "reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_patch_order",
+          "difficulty": "0",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_reference_optical_ref_optical",
+          "options": {
+            "grid": 2,
+            "modality": "optical",
+            "mode": "reference",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_patch_order",
+          "difficulty": "1",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_reference_mixed_ref_sar",
+          "options": {
+            "grid": 2,
+            "modality": "mixed",
+            "mode": "reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_patch_order",
+          "difficulty": "1",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_reference_mixed_ref_optical",
+          "options": {
+            "grid": 2,
+            "modality": "mixed",
+            "mode": "reference",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.5,
+          "builder": "sarpre_patch_order",
+          "difficulty": "1",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_anchor_sar",
+          "options": {
+            "grid": 2,
+            "modality": "sar",
+            "mode": "anchor",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.5,
+          "builder": "sarpre_patch_order",
+          "difficulty": "1",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_anchor_optical",
+          "options": {
+            "grid": 2,
+            "modality": "optical",
+            "mode": "anchor",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.5,
+          "builder": "sarpre_patch_order",
+          "difficulty": "2",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_anchor_mixed",
+          "options": {
+            "grid": 2,
+            "modality": "mixed",
+            "mode": "anchor",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_patch_order",
+          "difficulty": "2",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_no_reference_sar",
+          "options": {
+            "grid": 2,
+            "modality": "sar",
+            "mode": "no_reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_patch_order",
+          "difficulty": "2",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_no_reference_optical",
+          "options": {
+            "grid": 2,
+            "modality": "optical",
+            "mode": "no_reference",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_patch_order",
+          "difficulty": "3",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_2x2_no_reference_mixed",
+          "options": {
+            "grid": 2,
+            "modality": "mixed",
+            "mode": "no_reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_patch_order",
+          "difficulty": "1",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_reference_sar_ref_sar",
+          "options": {
+            "grid": 3,
+            "modality": "sar",
+            "mode": "reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_patch_order",
+          "difficulty": "2",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_reference_sar_ref_optical",
+          "options": {
+            "grid": 3,
+            "modality": "sar",
+            "mode": "reference",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_patch_order",
+          "difficulty": "2",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_reference_optical_ref_sar",
+          "options": {
+            "grid": 3,
+            "modality": "optical",
+            "mode": "reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_patch_order",
+          "difficulty": "1",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_reference_optical_ref_optical",
+          "options": {
+            "grid": 3,
+            "modality": "optical",
+            "mode": "reference",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_patch_order",
+          "difficulty": "2",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_reference_mixed_ref_sar",
+          "options": {
+            "grid": 3,
+            "modality": "mixed",
+            "mode": "reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_patch_order",
+          "difficulty": "2",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_reference_mixed_ref_optical",
+          "options": {
+            "grid": 3,
+            "modality": "mixed",
+            "mode": "reference",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.2222222222222222,
+          "builder": "sarpre_patch_order",
+          "difficulty": "2",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_anchor_sar",
+          "options": {
+            "grid": 3,
+            "modality": "sar",
+            "mode": "anchor",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.2222222222222222,
+          "builder": "sarpre_patch_order",
+          "difficulty": "2",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_anchor_optical",
+          "options": {
+            "grid": 3,
+            "modality": "optical",
+            "mode": "anchor",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.2222222222222222,
+          "builder": "sarpre_patch_order",
+          "difficulty": "3",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_anchor_mixed",
+          "options": {
+            "grid": 3,
+            "modality": "mixed",
+            "mode": "anchor",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_patch_order",
+          "difficulty": "3",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_no_reference_sar",
+          "options": {
+            "grid": 3,
+            "modality": "sar",
+            "mode": "no_reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_patch_order",
+          "difficulty": "3",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_no_reference_optical",
+          "options": {
+            "grid": 3,
+            "modality": "optical",
+            "mode": "no_reference",
+            "reference_modality": "optical"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_patch_order",
+          "difficulty": "4",
+          "family": "spatial_order",
+          "name": "sarpre_patch_order_3x3_no_reference_mixed",
+          "options": {
+            "grid": 3,
+            "modality": "mixed",
+            "mode": "no_reference",
+            "reference_modality": "sar"
+          },
+          "score_metric": "position_accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_crop_match",
+          "difficulty": "1",
+          "family": "crossmodal_match",
+          "name": "sarpre_crop_match_sar_to_optical",
+          "options": {
+            "direction": "sar_to_optical"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_missing_region",
+          "difficulty": "0",
+          "family": "crossmodal_missing",
+          "name": "sarpre_missing_region_sar_to_optical",
+          "options": {
+            "direction": "sar_to_optical"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.125,
+          "builder": "sarpre_reference_flip",
+          "difficulty": "1",
+          "family": "crossmodal_flip",
+          "name": "sarpre_reference_flip_sar_to_optical_2x2",
+          "options": {
+            "direction": "sar_to_optical",
+            "grid": 2
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_grounding",
+          "difficulty": "1",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_grounding_sar_to_optical_2x2_coarse",
+          "options": {
+            "direction": "sar_to_optical",
+            "grid": 2,
+            "output": "coarse"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0,
+          "builder": "sarpre_grounding",
+          "difficulty": "2",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_grounding_sar_to_optical_2x2_box",
+          "options": {
+            "direction": "sar_to_optical",
+            "grid": 2,
+            "output": "box"
+          },
+          "score_metric": "bbox_iou",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.05555555555555555,
+          "builder": "sarpre_reference_flip",
+          "difficulty": "2",
+          "family": "crossmodal_flip",
+          "name": "sarpre_reference_flip_sar_to_optical_3x3",
+          "options": {
+            "direction": "sar_to_optical",
+            "grid": 3
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_grounding",
+          "difficulty": "2",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_grounding_sar_to_optical_3x3_coarse",
+          "options": {
+            "direction": "sar_to_optical",
+            "grid": 3,
+            "output": "coarse"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0,
+          "builder": "sarpre_grounding",
+          "difficulty": "3",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_grounding_sar_to_optical_3x3_box",
+          "options": {
+            "direction": "sar_to_optical",
+            "grid": 3,
+            "output": "box"
+          },
+          "score_metric": "bbox_iou",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_crop_match",
+          "difficulty": "1",
+          "family": "crossmodal_match",
+          "name": "sarpre_crop_match_optical_to_sar",
+          "options": {
+            "direction": "optical_to_sar"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_missing_region",
+          "difficulty": "0",
+          "family": "crossmodal_missing",
+          "name": "sarpre_missing_region_optical_to_sar",
+          "options": {
+            "direction": "optical_to_sar"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.125,
+          "builder": "sarpre_reference_flip",
+          "difficulty": "1",
+          "family": "crossmodal_flip",
+          "name": "sarpre_reference_flip_optical_to_sar_2x2",
+          "options": {
+            "direction": "optical_to_sar",
+            "grid": 2
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_grounding",
+          "difficulty": "1",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_grounding_optical_to_sar_2x2_coarse",
+          "options": {
+            "direction": "optical_to_sar",
+            "grid": 2,
+            "output": "coarse"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0,
+          "builder": "sarpre_grounding",
+          "difficulty": "2",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_grounding_optical_to_sar_2x2_box",
+          "options": {
+            "direction": "optical_to_sar",
+            "grid": 2,
+            "output": "box"
+          },
+          "score_metric": "bbox_iou",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.05555555555555555,
+          "builder": "sarpre_reference_flip",
+          "difficulty": "2",
+          "family": "crossmodal_flip",
+          "name": "sarpre_reference_flip_optical_to_sar_3x3",
+          "options": {
+            "direction": "optical_to_sar",
+            "grid": 3
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.1111111111111111,
+          "builder": "sarpre_grounding",
+          "difficulty": "2",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_grounding_optical_to_sar_3x3_coarse",
+          "options": {
+            "direction": "optical_to_sar",
+            "grid": 3,
+            "output": "coarse"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0,
+          "builder": "sarpre_grounding",
+          "difficulty": "3",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_grounding_optical_to_sar_3x3_box",
+          "options": {
+            "direction": "optical_to_sar",
+            "grid": 3,
+            "output": "box"
+          },
+          "score_metric": "bbox_iou",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.125,
+          "builder": "sarpre_reference_flip",
+          "difficulty": "0",
+          "family": "spatial_flip",
+          "name": "sarpre_reference_flip_sar_to_sar_2x2",
+          "options": {
+            "direction": "sar_to_sar",
+            "grid": 2
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.05555555555555555,
+          "builder": "sarpre_reference_flip",
+          "difficulty": "1",
+          "family": "spatial_flip",
+          "name": "sarpre_reference_flip_sar_to_sar_3x3",
+          "options": {
+            "direction": "sar_to_sar",
+            "grid": 3
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_pair_retrieval",
+          "difficulty": "0.5",
+          "family": "crossmodal_source",
+          "name": "sarpre_pair_retrieval_sar_to_optical_crop50",
+          "options": {
+            "crop_fraction": 0.5,
+            "direction": "sar_to_optical"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_pair_retrieval",
+          "difficulty": "1.0",
+          "family": "crossmodal_source",
+          "name": "sarpre_pair_retrieval_sar_to_optical_crop100",
+          "options": {
+            "crop_fraction": 1.0,
+            "direction": "sar_to_optical"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.125,
+          "builder": "sarpre_relative_shift",
+          "difficulty": "4",
+          "family": "crossmodal_registration",
+          "name": "sarpre_relative_shift_sar_to_optical_4px",
+          "options": {
+            "direction": "sar_to_optical",
+            "step_pixels": 4
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.125,
+          "builder": "sarpre_relative_shift",
+          "difficulty": "16",
+          "family": "crossmodal_registration",
+          "name": "sarpre_relative_shift_sar_to_optical_16px",
+          "options": {
+            "direction": "sar_to_optical",
+            "step_pixels": 16
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_pair_retrieval",
+          "difficulty": "0.5",
+          "family": "crossmodal_source",
+          "name": "sarpre_pair_retrieval_optical_to_sar_crop50",
+          "options": {
+            "crop_fraction": 0.5,
+            "direction": "optical_to_sar"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_pair_retrieval",
+          "difficulty": "1.0",
+          "family": "crossmodal_source",
+          "name": "sarpre_pair_retrieval_optical_to_sar_crop100",
+          "options": {
+            "crop_fraction": 1.0,
+            "direction": "optical_to_sar"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.125,
+          "builder": "sarpre_relative_shift",
+          "difficulty": "4",
+          "family": "crossmodal_registration",
+          "name": "sarpre_relative_shift_optical_to_sar_4px",
+          "options": {
+            "direction": "optical_to_sar",
+            "step_pixels": 4
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.125,
+          "builder": "sarpre_relative_shift",
+          "difficulty": "16",
+          "family": "crossmodal_registration",
+          "name": "sarpre_relative_shift_optical_to_sar_16px",
+          "options": {
+            "direction": "optical_to_sar",
+            "step_pixels": 16
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_optical_sar_query",
+          "difficulty": "native",
+          "family": "crossmodal_raw_property",
+          "name": "sarpre_optical_sar_query_mean_power",
+          "options": {
+            "minimum_gap": 0.03,
+            "statistic": "mean_power"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_optical_sar_query",
+          "difficulty": "native",
+          "family": "crossmodal_raw_property",
+          "name": "sarpre_optical_sar_query_heterogeneity",
+          "options": {
+            "minimum_gap": 0.03,
+            "statistic": "heterogeneity"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_optical_sar_query",
+          "difficulty": "native",
+          "family": "crossmodal_raw_property",
+          "name": "sarpre_optical_sar_query_concentration",
+          "options": {
+            "minimum_gap": 0.03,
+            "statistic": "concentration"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_multiscale_match",
+          "difficulty": "0.5",
+          "family": "multiscale_structure",
+          "name": "sarpre_multiscale_match_sar_0.5",
+          "options": {
+            "modality": "sar",
+            "scale": 0.5
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_multiscale_match",
+          "difficulty": "1.5",
+          "family": "multiscale_structure",
+          "name": "sarpre_multiscale_match_sar_1.5",
+          "options": {
+            "modality": "sar",
+            "scale": 1.5
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_multiscale_match",
+          "difficulty": "0.5",
+          "family": "multiscale_structure",
+          "name": "sarpre_multiscale_match_optical_0.5",
+          "options": {
+            "modality": "optical",
+            "scale": 0.5
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.3333333333333333,
+          "builder": "sarpre_multiscale_match",
+          "difficulty": "1.5",
+          "family": "multiscale_structure",
+          "name": "sarpre_multiscale_match_optical_1.5",
+          "options": {
+            "modality": "optical",
+            "scale": 1.5
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "builder": "sarpre_polygon_grounding",
+          "difficulty": "interleaved",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_polygon_grounding_sar_to_optical",
+          "options": {
+            "direction": "sar_to_optical"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_crossmodal_region_query",
+          "difficulty": "interleaved",
+          "family": "crossmodal_display_property",
+          "name": "sarpre_crossmodal_region_query_sar_to_optical_mean_brightness",
+          "options": {
+            "direction": "sar_to_optical",
+            "minimum_gap": 0.03,
+            "statistic": "mean_brightness"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_crossmodal_region_query",
+          "difficulty": "interleaved",
+          "family": "crossmodal_display_property",
+          "name": "sarpre_crossmodal_region_query_sar_to_optical_contrast",
+          "options": {
+            "direction": "sar_to_optical",
+            "minimum_gap": 0.03,
+            "statistic": "contrast"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.0,
+          "builder": "sarpre_polygon_grounding",
+          "difficulty": "interleaved",
+          "family": "crossmodal_grounding",
+          "name": "sarpre_polygon_grounding_optical_to_sar",
+          "options": {
+            "direction": "optical_to_sar"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_crossmodal_region_query",
+          "difficulty": "interleaved",
+          "family": "crossmodal_display_property",
+          "name": "sarpre_crossmodal_region_query_optical_to_sar_mean_brightness",
+          "options": {
+            "direction": "optical_to_sar",
+            "minimum_gap": 0.03,
+            "statistic": "mean_brightness"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_crossmodal_region_query",
+          "difficulty": "interleaved",
+          "family": "crossmodal_display_property",
+          "name": "sarpre_crossmodal_region_query_optical_to_sar_contrast",
+          "options": {
+            "direction": "optical_to_sar",
+            "minimum_gap": 0.03,
+            "statistic": "contrast"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_mixed_crop_match",
+          "difficulty": "interleaved",
+          "family": "crossmodal_match",
+          "name": "sarpre_mixed_crop_match_sar_rectangle",
+          "options": {
+            "query_modality": "sar",
+            "shape": "rectangle"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_mixed_crop_match",
+          "difficulty": "interleaved",
+          "family": "crossmodal_match",
+          "name": "sarpre_mixed_crop_match_optical_rectangle",
+          "options": {
+            "query_modality": "optical",
+            "shape": "rectangle"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_interleaved_correspondence",
+          "difficulty": "interleaved",
+          "family": "crossmodal_match",
+          "name": "sarpre_interleaved_correspondence_rectangle",
+          "options": {
+            "shape": "rectangle"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_mixed_crop_match",
+          "difficulty": "interleaved",
+          "family": "crossmodal_match",
+          "name": "sarpre_mixed_crop_match_sar_polygon",
+          "options": {
+            "query_modality": "sar",
+            "shape": "polygon"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_mixed_crop_match",
+          "difficulty": "interleaved",
+          "family": "crossmodal_match",
+          "name": "sarpre_mixed_crop_match_optical_polygon",
+          "options": {
+            "query_modality": "optical",
+            "shape": "polygon"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        },
+        {
+          "baseline": 0.25,
+          "builder": "sarpre_interleaved_correspondence",
+          "difficulty": "interleaved",
+          "family": "crossmodal_match",
+          "name": "sarpre_interleaved_correspondence_polygon",
+          "options": {
+            "shape": "polygon"
+          },
+          "score_metric": "accuracy",
+          "weight": 1.0
+        }
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "baseline": 0.25,
+      "builder": "reference_patch_order",
+      "difficulty": "native",
+      "family": "image_correspondence",
+      "name": "reference_patch_order",
+      "options": {},
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "reference_patch_order_9",
+      "difficulty": "native",
+      "family": "image_correspondence",
+      "name": "reference_patch_order_9",
+      "options": {},
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "crop_match",
+      "difficulty": "native",
+      "family": "image_correspondence",
+      "name": "crop_match",
+      "options": {},
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "flipped_patch_recognition",
+      "difficulty": "native",
+      "family": "image_correspondence",
+      "name": "flipped_patch_recognition",
+      "options": {},
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "cropped_patch_inpainting",
+      "difficulty": "native",
+      "family": "image_correspondence",
+      "name": "cropped_patch_inpainting",
+      "options": {},
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "builder": "polygon_crop_grounding",
+      "difficulty": "native",
+      "family": "image_correspondence",
+      "name": "polygon_crop_grounding",
+      "options": {},
+      "score_metric": "bbox_iou",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_local_heterogeneity",
+      "difficulty": "native",
+      "family": "sar_spatial",
+      "name": "sar_local_heterogeneity",
+      "options": {
+        "minimum_gap": 0.05
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_scattering_concentration",
+      "difficulty": "native",
+      "family": "sar_spatial",
+      "name": "sar_scattering_concentration",
+      "options": {
+        "minimum_gap": 0.05,
+        "top_fraction": 0.01
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_persistent_edges",
+      "difficulty": "native",
+      "family": "sar_spatial",
+      "name": "sar_persistent_edges",
+      "options": {
+        "minimum_gap": 0.05,
+        "scales": [
+          3,
+          9
+        ]
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_texture_direction",
+      "difficulty": "native",
+      "family": "sar_spatial",
+      "name": "sar_texture_direction",
+      "options": {
+        "min_coherence": 0.25,
+        "smooth_window": 25
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_bright_cluster",
+      "difficulty": "native",
+      "family": "sar_spatial",
+      "name": "sar_bright_cluster",
+      "options": {
+        "background_window": 21,
+        "bright_ratio": 2.0,
+        "min_area": 8,
+        "smooth_window": 3
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_low_return_shape",
+      "difficulty": "native",
+      "family": "sar_spatial",
+      "name": "sar_low_return_shape",
+      "options": {
+        "low_ratio": 0.5,
+        "min_area": 8,
+        "smooth_window": 3
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_quadrant_mean",
+      "difficulty": "native",
+      "family": "sar_spatial",
+      "name": "sar_quadrant_mean",
+      "options": {},
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_region_extent",
+      "difficulty": "native",
+      "family": "sar_spatial",
+      "name": "sar_region_extent",
+      "options": {
+        "axis": "col"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_polarization_ratio",
+      "difficulty": "native",
+      "family": "sar_multiview",
+      "name": "sar_polarization_ratio",
+      "options": {},
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_cross_polarization_match",
+      "difficulty": "native",
+      "family": "sar_multiview",
+      "name": "sar_cross_polarization_match",
+      "options": {},
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_polarization_texture",
+      "difficulty": "native",
+      "family": "sar_multiview",
+      "name": "sar_polarization_texture",
+      "options": {},
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_pair_change",
+      "difficulty": "native",
+      "family": "sar_multiview",
+      "name": "sar_pair_change",
+      "options": {
+        "change_threshold_db": 3.0
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_temporal_stability",
+      "difficulty": "native",
+      "family": "sar_multiview",
+      "name": "sar_temporal_stability",
+      "options": {},
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_reference_change",
+      "difficulty": "native",
+      "family": "sar_multiview",
+      "name": "sar_reference_change",
+      "options": {
+        "change_threshold_db": 3.0,
+        "reference_tolerance_db": 1.5
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_low_return_persistence",
+      "difficulty": "native",
+      "family": "sar_multiview",
+      "name": "sar_low_return_persistence",
+      "options": {
+        "low_quantile": 0.25
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_texture_change",
+      "difficulty": "native",
+      "family": "sar_multiview",
+      "name": "sar_texture_change",
+      "options": {
+        "texture_change_fraction": 0.25
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.0,
+      "baseline_mode": "train_majority",
+      "builder": "sar_polarization_change",
+      "difficulty": "native",
+      "family": "sar_multiview",
+      "name": "sar_polarization_change",
+      "options": {
+        "change_threshold_db": 3.0,
+        "reference_tolerance_db": 1.5
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_patch_order",
+      "difficulty": "0",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_reference_sar_ref_sar",
+      "options": {
+        "grid": 2,
+        "modality": "sar",
+        "mode": "reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_patch_order",
+      "difficulty": "1",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_reference_sar_ref_optical",
+      "options": {
+        "grid": 2,
+        "modality": "sar",
+        "mode": "reference",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_patch_order",
+      "difficulty": "1",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_reference_optical_ref_sar",
+      "options": {
+        "grid": 2,
+        "modality": "optical",
+        "mode": "reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_patch_order",
+      "difficulty": "0",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_reference_optical_ref_optical",
+      "options": {
+        "grid": 2,
+        "modality": "optical",
+        "mode": "reference",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_patch_order",
+      "difficulty": "1",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_reference_mixed_ref_sar",
+      "options": {
+        "grid": 2,
+        "modality": "mixed",
+        "mode": "reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_patch_order",
+      "difficulty": "1",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_reference_mixed_ref_optical",
+      "options": {
+        "grid": 2,
+        "modality": "mixed",
+        "mode": "reference",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.5,
+      "builder": "sarpre_patch_order",
+      "difficulty": "1",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_anchor_sar",
+      "options": {
+        "grid": 2,
+        "modality": "sar",
+        "mode": "anchor",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.5,
+      "builder": "sarpre_patch_order",
+      "difficulty": "1",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_anchor_optical",
+      "options": {
+        "grid": 2,
+        "modality": "optical",
+        "mode": "anchor",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.5,
+      "builder": "sarpre_patch_order",
+      "difficulty": "2",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_anchor_mixed",
+      "options": {
+        "grid": 2,
+        "modality": "mixed",
+        "mode": "anchor",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_patch_order",
+      "difficulty": "2",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_no_reference_sar",
+      "options": {
+        "grid": 2,
+        "modality": "sar",
+        "mode": "no_reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_patch_order",
+      "difficulty": "2",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_no_reference_optical",
+      "options": {
+        "grid": 2,
+        "modality": "optical",
+        "mode": "no_reference",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_patch_order",
+      "difficulty": "3",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_2x2_no_reference_mixed",
+      "options": {
+        "grid": 2,
+        "modality": "mixed",
+        "mode": "no_reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_patch_order",
+      "difficulty": "1",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_reference_sar_ref_sar",
+      "options": {
+        "grid": 3,
+        "modality": "sar",
+        "mode": "reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_patch_order",
+      "difficulty": "2",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_reference_sar_ref_optical",
+      "options": {
+        "grid": 3,
+        "modality": "sar",
+        "mode": "reference",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_patch_order",
+      "difficulty": "2",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_reference_optical_ref_sar",
+      "options": {
+        "grid": 3,
+        "modality": "optical",
+        "mode": "reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_patch_order",
+      "difficulty": "1",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_reference_optical_ref_optical",
+      "options": {
+        "grid": 3,
+        "modality": "optical",
+        "mode": "reference",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_patch_order",
+      "difficulty": "2",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_reference_mixed_ref_sar",
+      "options": {
+        "grid": 3,
+        "modality": "mixed",
+        "mode": "reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_patch_order",
+      "difficulty": "2",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_reference_mixed_ref_optical",
+      "options": {
+        "grid": 3,
+        "modality": "mixed",
+        "mode": "reference",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.2222222222222222,
+      "builder": "sarpre_patch_order",
+      "difficulty": "2",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_anchor_sar",
+      "options": {
+        "grid": 3,
+        "modality": "sar",
+        "mode": "anchor",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.2222222222222222,
+      "builder": "sarpre_patch_order",
+      "difficulty": "2",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_anchor_optical",
+      "options": {
+        "grid": 3,
+        "modality": "optical",
+        "mode": "anchor",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.2222222222222222,
+      "builder": "sarpre_patch_order",
+      "difficulty": "3",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_anchor_mixed",
+      "options": {
+        "grid": 3,
+        "modality": "mixed",
+        "mode": "anchor",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_patch_order",
+      "difficulty": "3",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_no_reference_sar",
+      "options": {
+        "grid": 3,
+        "modality": "sar",
+        "mode": "no_reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_patch_order",
+      "difficulty": "3",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_no_reference_optical",
+      "options": {
+        "grid": 3,
+        "modality": "optical",
+        "mode": "no_reference",
+        "reference_modality": "optical"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_patch_order",
+      "difficulty": "4",
+      "family": "spatial_order",
+      "name": "sarpre_patch_order_3x3_no_reference_mixed",
+      "options": {
+        "grid": 3,
+        "modality": "mixed",
+        "mode": "no_reference",
+        "reference_modality": "sar"
+      },
+      "score_metric": "position_accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_crop_match",
+      "difficulty": "1",
+      "family": "crossmodal_match",
+      "name": "sarpre_crop_match_sar_to_optical",
+      "options": {
+        "direction": "sar_to_optical"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_missing_region",
+      "difficulty": "0",
+      "family": "crossmodal_missing",
+      "name": "sarpre_missing_region_sar_to_optical",
+      "options": {
+        "direction": "sar_to_optical"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.125,
+      "builder": "sarpre_reference_flip",
+      "difficulty": "1",
+      "family": "crossmodal_flip",
+      "name": "sarpre_reference_flip_sar_to_optical_2x2",
+      "options": {
+        "direction": "sar_to_optical",
+        "grid": 2
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_grounding",
+      "difficulty": "1",
+      "family": "crossmodal_grounding",
+      "name": "sarpre_grounding_sar_to_optical_2x2_coarse",
+      "options": {
+        "direction": "sar_to_optical",
+        "grid": 2,
+        "output": "coarse"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0,
+      "builder": "sarpre_grounding",
+      "difficulty": "2",
+      "family": "crossmodal_grounding",
+      "name": "sarpre_grounding_sar_to_optical_2x2_box",
+      "options": {
+        "direction": "sar_to_optical",
+        "grid": 2,
+        "output": "box"
+      },
+      "score_metric": "bbox_iou",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.05555555555555555,
+      "builder": "sarpre_reference_flip",
+      "difficulty": "2",
+      "family": "crossmodal_flip",
+      "name": "sarpre_reference_flip_sar_to_optical_3x3",
+      "options": {
+        "direction": "sar_to_optical",
+        "grid": 3
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_grounding",
+      "difficulty": "2",
+      "family": "crossmodal_grounding",
+      "name": "sarpre_grounding_sar_to_optical_3x3_coarse",
+      "options": {
+        "direction": "sar_to_optical",
+        "grid": 3,
+        "output": "coarse"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0,
+      "builder": "sarpre_grounding",
+      "difficulty": "3",
+      "family": "crossmodal_grounding",
+      "name": "sarpre_grounding_sar_to_optical_3x3_box",
+      "options": {
+        "direction": "sar_to_optical",
+        "grid": 3,
+        "output": "box"
+      },
+      "score_metric": "bbox_iou",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_crop_match",
+      "difficulty": "1",
+      "family": "crossmodal_match",
+      "name": "sarpre_crop_match_optical_to_sar",
+      "options": {
+        "direction": "optical_to_sar"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_missing_region",
+      "difficulty": "0",
+      "family": "crossmodal_missing",
+      "name": "sarpre_missing_region_optical_to_sar",
+      "options": {
+        "direction": "optical_to_sar"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.125,
+      "builder": "sarpre_reference_flip",
+      "difficulty": "1",
+      "family": "crossmodal_flip",
+      "name": "sarpre_reference_flip_optical_to_sar_2x2",
+      "options": {
+        "direction": "optical_to_sar",
+        "grid": 2
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_grounding",
+      "difficulty": "1",
+      "family": "crossmodal_grounding",
+      "name": "sarpre_grounding_optical_to_sar_2x2_coarse",
+      "options": {
+        "direction": "optical_to_sar",
+        "grid": 2,
+        "output": "coarse"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0,
+      "builder": "sarpre_grounding",
+      "difficulty": "2",
+      "family": "crossmodal_grounding",
+      "name": "sarpre_grounding_optical_to_sar_2x2_box",
+      "options": {
+        "direction": "optical_to_sar",
+        "grid": 2,
+        "output": "box"
+      },
+      "score_metric": "bbox_iou",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.05555555555555555,
+      "builder": "sarpre_reference_flip",
+      "difficulty": "2",
+      "family": "crossmodal_flip",
+      "name": "sarpre_reference_flip_optical_to_sar_3x3",
+      "options": {
+        "direction": "optical_to_sar",
+        "grid": 3
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.1111111111111111,
+      "builder": "sarpre_grounding",
+      "difficulty": "2",
+      "family": "crossmodal_grounding",
+      "name": "sarpre_grounding_optical_to_sar_3x3_coarse",
+      "options": {
+        "direction": "optical_to_sar",
+        "grid": 3,
+        "output": "coarse"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0,
+      "builder": "sarpre_grounding",
+      "difficulty": "3",
+      "family": "crossmodal_grounding",
+      "name": "sarpre_grounding_optical_to_sar_3x3_box",
+      "options": {
+        "direction": "optical_to_sar",
+        "grid": 3,
+        "output": "box"
+      },
+      "score_metric": "bbox_iou",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.125,
+      "builder": "sarpre_reference_flip",
+      "difficulty": "0",
+      "family": "spatial_flip",
+      "name": "sarpre_reference_flip_sar_to_sar_2x2",
+      "options": {
+        "direction": "sar_to_sar",
+        "grid": 2
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.05555555555555555,
+      "builder": "sarpre_reference_flip",
+      "difficulty": "1",
+      "family": "spatial_flip",
+      "name": "sarpre_reference_flip_sar_to_sar_3x3",
+      "options": {
+        "direction": "sar_to_sar",
+        "grid": 3
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_pair_retrieval",
+      "difficulty": "0.5",
+      "family": "crossmodal_source",
+      "name": "sarpre_pair_retrieval_sar_to_optical_crop50",
+      "options": {
+        "crop_fraction": 0.5,
+        "direction": "sar_to_optical"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_pair_retrieval",
+      "difficulty": "1.0",
+      "family": "crossmodal_source",
+      "name": "sarpre_pair_retrieval_sar_to_optical_crop100",
+      "options": {
+        "crop_fraction": 1.0,
+        "direction": "sar_to_optical"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.125,
+      "builder": "sarpre_relative_shift",
+      "difficulty": "4",
+      "family": "crossmodal_registration",
+      "name": "sarpre_relative_shift_sar_to_optical_4px",
+      "options": {
+        "direction": "sar_to_optical",
+        "step_pixels": 4
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.125,
+      "builder": "sarpre_relative_shift",
+      "difficulty": "16",
+      "family": "crossmodal_registration",
+      "name": "sarpre_relative_shift_sar_to_optical_16px",
+      "options": {
+        "direction": "sar_to_optical",
+        "step_pixels": 16
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_pair_retrieval",
+      "difficulty": "0.5",
+      "family": "crossmodal_source",
+      "name": "sarpre_pair_retrieval_optical_to_sar_crop50",
+      "options": {
+        "crop_fraction": 0.5,
+        "direction": "optical_to_sar"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_pair_retrieval",
+      "difficulty": "1.0",
+      "family": "crossmodal_source",
+      "name": "sarpre_pair_retrieval_optical_to_sar_crop100",
+      "options": {
+        "crop_fraction": 1.0,
+        "direction": "optical_to_sar"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.125,
+      "builder": "sarpre_relative_shift",
+      "difficulty": "4",
+      "family": "crossmodal_registration",
+      "name": "sarpre_relative_shift_optical_to_sar_4px",
+      "options": {
+        "direction": "optical_to_sar",
+        "step_pixels": 4
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.125,
+      "builder": "sarpre_relative_shift",
+      "difficulty": "16",
+      "family": "crossmodal_registration",
+      "name": "sarpre_relative_shift_optical_to_sar_16px",
+      "options": {
+        "direction": "optical_to_sar",
+        "step_pixels": 16
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_optical_sar_query",
+      "difficulty": "native",
+      "family": "crossmodal_raw_property",
+      "name": "sarpre_optical_sar_query_mean_power",
+      "options": {
+        "minimum_gap": 0.03,
+        "statistic": "mean_power"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_optical_sar_query",
+      "difficulty": "native",
+      "family": "crossmodal_raw_property",
+      "name": "sarpre_optical_sar_query_heterogeneity",
+      "options": {
+        "minimum_gap": 0.03,
+        "statistic": "heterogeneity"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.25,
+      "builder": "sarpre_optical_sar_query",
+      "difficulty": "native",
+      "family": "crossmodal_raw_property",
+      "name": "sarpre_optical_sar_query_concentration",
+      "options": {
+        "minimum_gap": 0.03,
+        "statistic": "concentration"
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_multiscale_match",
+      "difficulty": "0.5",
+      "family": "multiscale_structure",
+      "name": "sarpre_multiscale_match_sar_0.5",
+      "options": {
+        "modality": "sar",
+        "scale": 0.5
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_multiscale_match",
+      "difficulty": "1.5",
+      "family": "multiscale_structure",
+      "name": "sarpre_multiscale_match_sar_1.5",
+      "options": {
+        "modality": "sar",
+        "scale": 1.5
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_multiscale_match",
+      "difficulty": "0.5",
+      "family": "multiscale_structure",
+      "name": "sarpre_multiscale_match_optical_0.5",
+      "options": {
+        "modality": "optical",
+        "scale": 0.5
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    },
+    {
+      "baseline": 0.3333333333333333,
+      "builder": "sarpre_multiscale_match",
+      "difficulty": "1.5",
+      "family": "multiscale_structure",
+      "name": "sarpre_multiscale_match_optical_1.5",
+      "options": {
+        "modality": "optical",
+        "scale": 1.5
+      },
+      "score_metric": "accuracy",
+      "weight": 1.0
+    }
+  ]
+}

@@ -1,0 +1,553 @@
+{
+  "model": {
+    "type": "OrientedRCNN",
+    "backbone": {
+      "drop_path_rate": 0.1,
+      "with_cp": true,
+      "attention_backend": "auto",
+      "interaction_indexes": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          11
+        ]
+      ],
+      "conv_inplane": 64,
+      "n_points": 4,
+      "cffn_ratio": 0.25,
+      "deform_ratio": 0.25,
+      "normalize_vit_feature": true,
+      "type": "SARVIAAdapter",
+      "size": "base",
+      "pretrained": "${weights}",
+      "spatial_prior_fp32": true
+    },
+    "neck": {
+      "type": "SimpleFPN",
+      "in_channels": [
+        768,
+        768,
+        768,
+        768
+      ],
+      "out_channels": 256,
+      "norm_cfg": {
+        "type": "LN",
+        "requires_grad": true
+      },
+      "use_residual": false,
+      "num_outs": 5
+    },
+    "rpn_head": {
+      "type": "OrientedRPNHead",
+      "in_channels": 256,
+      "feat_channels": 256,
+      "version": "le90",
+      "anchor_generator": {
+        "type": "AnchorGenerator",
+        "scales": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "ratios": [
+          0.5,
+          1.0,
+          2.0
+        ],
+        "strides": [
+          4,
+          8,
+          16,
+          32,
+          64
+        ]
+      },
+      "bbox_coder": {
+        "type": "MidpointOffsetCoder",
+        "angle_range": "le90",
+        "target_means": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "target_stds": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.5,
+          0.5
+        ]
+      },
+      "loss_cls": {
+        "type": "CrossEntropyLoss",
+        "use_sigmoid": true,
+        "loss_weight": 1.0
+      },
+      "loss_bbox": {
+        "type": "SmoothL1Loss",
+        "beta": 0.1111111111111111,
+        "loss_weight": 1.0
+      }
+    },
+    "roi_head": {
+      "type": "OrientedStandardRoIHead",
+      "bbox_roi_extractor": {
+        "type": "RotatedSingleRoIExtractor",
+        "roi_layer": {
+          "type": "RoIAlignRotated",
+          "out_size": 7,
+          "sample_num": 2,
+          "clockwise": true
+        },
+        "out_channels": 256,
+        "featmap_strides": [
+          4,
+          8,
+          16,
+          32
+        ]
+      },
+      "bbox_head": {
+        "type": "RotatedShared2FCBBoxHead",
+        "in_channels": 256,
+        "fc_out_channels": 1024,
+        "roi_feat_size": 7,
+        "num_classes": 6,
+        "bbox_coder": {
+          "type": "DeltaXYWHAOBBoxCoder",
+          "angle_range": "le90",
+          "norm_factor": null,
+          "edge_swap": true,
+          "proj_xy": true,
+          "target_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "target_stds": [
+            0.1,
+            0.1,
+            0.2,
+            0.2,
+            0.1
+          ]
+        },
+        "reg_class_agnostic": true,
+        "loss_cls": {
+          "type": "CrossEntropyLoss",
+          "use_sigmoid": false,
+          "loss_weight": 1.0
+        },
+        "loss_bbox": {
+          "type": "SmoothL1Loss",
+          "beta": 1.0,
+          "loss_weight": 1.0
+        }
+      }
+    },
+    "train_cfg": {
+      "rpn": {
+        "assigner": {
+          "type": "MaxIoUAssigner",
+          "pos_iou_thr": 0.7,
+          "neg_iou_thr": 0.3,
+          "min_pos_iou": 0.3,
+          "match_low_quality": true,
+          "gpu_assign_thr": 1000,
+          "ignore_iof_thr": -1
+        },
+        "sampler": {
+          "type": "RandomSampler",
+          "num": 256,
+          "pos_fraction": 0.5,
+          "neg_pos_ub": -1,
+          "add_gt_as_proposals": false
+        },
+        "allowed_border": 0,
+        "pos_weight": -1,
+        "debug": false
+      },
+      "rpn_proposal": {
+        "nms_pre": 2000,
+        "max_per_img": 2000,
+        "nms": {
+          "type": "nms",
+          "iou_threshold": 0.8
+        },
+        "min_bbox_size": 0
+      },
+      "rcnn": {
+        "assigner": {
+          "type": "MaxIoUAssigner",
+          "pos_iou_thr": 0.5,
+          "neg_iou_thr": 0.5,
+          "min_pos_iou": 0.5,
+          "match_low_quality": false,
+          "gpu_assign_thr": 1000,
+          "iou_calculator": {
+            "type": "RBboxOverlaps2D"
+          },
+          "ignore_iof_thr": -1
+        },
+        "sampler": {
+          "type": "RRandomSampler",
+          "num": 512,
+          "pos_fraction": 0.25,
+          "neg_pos_ub": -1,
+          "add_gt_as_proposals": true
+        },
+        "pos_weight": -1,
+        "debug": false
+      }
+    },
+    "test_cfg": {
+      "rpn": {
+        "nms_pre": 2000,
+        "max_per_img": 2000,
+        "nms": {
+          "type": "nms",
+          "iou_threshold": 0.8
+        },
+        "min_bbox_size": 0
+      },
+      "rcnn": {
+        "nms_pre": 2000,
+        "min_bbox_size": 0,
+        "score_thr": 0.05,
+        "nms": {
+          "iou_thr": 0.5
+        },
+        "max_per_img": 2000
+      }
+    }
+  },
+  "data": {
+    "samples_per_gpu": 1,
+    "workers_per_gpu": 4,
+    "train": {
+      "type": "M4SARDataset",
+      "ann_file": "${data}/train.json",
+      "img_prefix": "",
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile"
+        },
+        {
+          "type": "LoadAnnotations",
+          "with_bbox": true
+        },
+        {
+          "type": "SARResize",
+          "img_scale": [
+            512,
+            512
+          ],
+          "keep_ratio": false
+        },
+        {
+          "type": "RRandomFlip",
+          "flip_ratio": [
+            0.25,
+            0.25,
+            0.25
+          ],
+          "direction": [
+            "horizontal",
+            "vertical",
+            "diagonal"
+          ],
+          "version": "le90"
+        },
+        {
+          "type": "PolyRandomRotate",
+          "rotate_ratio": 0.5,
+          "angles_range": 180,
+          "auto_bound": false,
+          "rect_classes": [
+            2
+          ],
+          "version": "le90"
+        },
+        {
+          "type": "Normalize",
+          "mean": [
+            127.5,
+            127.5,
+            127.5
+          ],
+          "std": [
+            127.5,
+            127.5,
+            127.5
+          ],
+          "to_rgb": true
+        },
+        {
+          "type": "Pad",
+          "size_divisor": 32
+        },
+        {
+          "type": "DefaultFormatBundle"
+        },
+        {
+          "type": "Collect",
+          "keys": [
+            "img",
+            "gt_bboxes",
+            "gt_labels"
+          ]
+        }
+      ],
+      "test_mode": false,
+      "version": "le90",
+      "filter_empty_gt": true
+    },
+    "val": {
+      "type": "M4SARDataset",
+      "ann_file": "${data}/test.json",
+      "img_prefix": "",
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile"
+        },
+        {
+          "type": "MultiScaleFlipAug",
+          "img_scale": [
+            512,
+            512
+          ],
+          "flip": false,
+          "transforms": [
+            {
+              "type": "SARResize",
+              "img_scale": [
+                512,
+                512
+              ],
+              "keep_ratio": false
+            },
+            {
+              "type": "Normalize",
+              "mean": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "std": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "to_rgb": true
+            },
+            {
+              "type": "Pad",
+              "size_divisor": 32
+            },
+            {
+              "type": "ImageToTensor",
+              "keys": [
+                "img"
+              ]
+            },
+            {
+              "type": "Collect",
+              "keys": [
+                "img"
+              ]
+            }
+          ]
+        }
+      ],
+      "test_mode": true,
+      "version": "le90",
+      "filter_empty_gt": true
+    },
+    "test": {
+      "type": "M4SARDataset",
+      "ann_file": "${data}/test.json",
+      "img_prefix": "",
+      "pipeline": [
+        {
+          "type": "LoadImageFromFile"
+        },
+        {
+          "type": "MultiScaleFlipAug",
+          "img_scale": [
+            512,
+            512
+          ],
+          "flip": false,
+          "transforms": [
+            {
+              "type": "SARResize",
+              "img_scale": [
+                512,
+                512
+              ],
+              "keep_ratio": false
+            },
+            {
+              "type": "Normalize",
+              "mean": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "std": [
+                127.5,
+                127.5,
+                127.5
+              ],
+              "to_rgb": true
+            },
+            {
+              "type": "Pad",
+              "size_divisor": 32
+            },
+            {
+              "type": "ImageToTensor",
+              "keys": [
+                "img"
+              ]
+            },
+            {
+              "type": "Collect",
+              "keys": [
+                "img"
+              ]
+            }
+          ]
+        }
+      ],
+      "test_mode": true,
+      "version": "le90",
+      "filter_empty_gt": true
+    }
+  },
+  "optimizer": {
+    "type": "AdamW",
+    "lr": 2.5e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.05,
+    "constructor": "LayerDecayOptimizerConstructor",
+    "paramwise_cfg": {
+      "num_layers": 12,
+      "layer_decay_rate": 0.95
+    }
+  },
+  "optimizer_config": {
+    "grad_clip": {
+      "max_norm": 35,
+      "norm_type": 2
+    }
+  },
+  "lr_config": {
+    "policy": "step",
+    "warmup": "linear",
+    "warmup_iters": 500,
+    "warmup_ratio": 0.3333333333333333,
+    "step": [
+      8,
+      11
+    ]
+  },
+  "runner": {
+    "type": "EpochBasedRunner",
+    "max_epochs": 12
+  },
+  "checkpoint_config": {
+    "interval": 1,
+    "max_keep_ckpts": 1,
+    "save_last": true
+  },
+  "log_config": {
+    "interval": 50,
+    "hooks": [
+      {
+        "type": "TextLoggerHook"
+      }
+    ]
+  },
+  "dist_params": {
+    "backend": "nccl"
+  },
+  "log_level": "INFO",
+  "workflow": [
+    [
+      "train",
+      1
+    ]
+  ],
+  "opencv_num_threads": 0,
+  "mp_start_method": "spawn",
+  "fp16": {
+    "loss_scale": {
+      "init_scale": 512
+    }
+  },
+  "device": "cuda",
+  "seed": 1314,
+  "find_unused_parameters": false,
+  "cudnn_benchmark": false,
+  "evaluation": {
+    "interval": 1,
+    "metric": "mAP",
+    "save_best": null,
+    "rule": "greater",
+    "start": null,
+    "by_epoch": true
+  },
+  "eval_protocol": "test_monitor",
+  "monitor_split": "test",
+  "final_evaluation": [
+    "reuse_validation"
+  ],
+  "final_checkpoint_selection": "last",
+  "img_norm_cfg": {
+    "mean": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "std": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "to_rgb": true
+  },
+  "task": "m4sar",
+  "global_batch": 8,
+  "load_from": null,
+  "resume_from": null,
+  "auto_resume": false,
+  "custom_hooks": [
+    {
+      "type": "OptimizerAuditHook",
+      "priority": "HIGH"
+    }
+  ]
+}
